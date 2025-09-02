@@ -1,0 +1,123 @@
+# Emoticon and Text Classification Project
+
+## Overview
+
+This project involves training models to classify sequences of emoticons and text using deep learning techniques and traditional machine learning methods. The models are built to handle three datasets: emoticons, deep features, and text sequences. 
+
+## Datasets
+
+1. **Emoticon Dataset**:
+   - Contains emoticons and their corresponding labels.
+   - Training, validation, and test splits are provided.
+
+2. **Deep Feature Dataset**:
+   - Consists of features extracted from a deep learning model.
+   - Includes training, validation, and test sets.
+
+3. **Text Sequence Dataset**:
+   - Contains sequences of text for classification.
+   - Similar splits as the other datasets.
+
+## Requirements
+
+- Python 3.x
+- Libraries:
+  - NumPy
+  - pandas
+  - TensorFlow
+  - scikit-learn
+  - Matplotlib
+
+You can install the required libraries using pip:
+
+```bash
+pip install numpy pandas tensorflow scikit-learn matplotlib
+
+mini-project-1/
+
+├── README
+└── 78.py
+├── pred_emoticon.txt
+├── pred_deepfeat.txt
+├── pred_textseq.txt
+└── pred_combined.txt
+## How to Run the Project
+
+1. Clone the repository or download the files.
+2. Ensure you have the datasets placed in the correct directory structure as shown above.
+3. Run the main script to execute the classification tasks:
+
+```bash
+python 78.py
+
+
+## Model Details
+
+### Emoticon Classification Model
+
+- **Architecture**: 
+  - Sequential model with:
+    - Embedding layer
+    - LSTM or GRU layer
+    - Dense layers
+- **Input**: 
+  - Sequences of emoticons
+- **Preprocessing**:
+  - Padding to a fixed length
+- **Regularization**: 
+  - Dropout layers to prevent overfitting
+- **Loss Function**: 
+  - Categorical Crossentropy
+- **Optimizer**: 
+  - Adam optimizer
+- **Early Stopping**: 
+  - Monitors validation loss to prevent overfitting
+
+### Deep Feature Classification Model
+
+- **Architecture**: 
+  - Logistic Regression model after PCA
+- **Input**: 
+  - PCA-reduced features
+- **Feature Extraction**:
+  - Statistical features (mean, standard deviation, range, entropy)
+- **Loss Function**: 
+  - Binary Crossentropy or Mean Squared Error
+- **Evaluation Metric**: 
+  - Accuracy
+
+### Text Sequence Classification Model
+
+- **Architecture**: 
+  - CNN model with:
+    - Convolutional layers
+    - Max pooling layers
+    - Dense layers
+- **Input**: 
+  - One-hot encoded text sequences
+- **Regularization**: 
+  - Dropout layers
+- **Loss Function**: 
+  - Categorical Crossentropy
+- **Optimizer**: 
+  - Adam optimizer
+
+### Combined Model
+
+- **Input**: 
+  - Combined datasets from emoticon, deep feature, and text sequence classifications
+- **Preprocessing**: 
+  - PCA applied for dimensionality reduction
+- **Architecture**: 
+  - Logistic Regression model
+- **Evaluation Metric**: 
+  - Accuracy on validation set
+
+## Results
+
+The predictions for each dataset are saved in the following files:
+
+- `pred_emoticon.txt`: Emoticon classification predictions.
+- `pred_deepfeat.txt`: Deep feature classification predictions.
+- `pred_textseq.txt`: Text sequence classification predictions.
+- `pred_combined.txt`: Combined model predictions.
